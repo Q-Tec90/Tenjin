@@ -63,13 +63,13 @@ Every version is on the [Releases page](https://github.com/Q-Tec90/Tenjin/releas
 | Android phone or tablet, NVIDIA Shield TV Pro | `tenjin-client-…-android-arm64-v8a.apk` |
 | Google TV, Android TV, Chromecast, NVIDIA Shield TV (tube), Fire TV | `tenjin-client-…-android-armeabi-v7a.apk` |
 | Windows PC | `tenjin-client-…-windows-x64.msi` |
-| Linux PC | `tenjin-client-…-linux-x64.tar.gz` |
+| PC with Debian 13 | `tenjin-client-…-linux-x64.tar.gz` |
 | **Server** on Windows | `tenjin-server-…-windows-x64.msi` |
 | **Server** on a NAS or Linux with Docker | `tenjin-server-image-docker.tar`<br>`docker-compose.server.yml` |
-| **Server** on Linux without Docker | `tenjin-server-…-linux-x64.tar.gz` |
+| **Server** on Debian 13 without Docker | `tenjin-server-…-linux-x64.tar.gz` |
 | **Relay** (optional, for access from outside) | `tenjin-relay-…` |
 
-You need Android 9 or later, or 64-bit Windows 10 or 11. On Linux, Tenjin needs Qt 6.8 and OpenSSL 3.5 or newer, as in Debian 13, Ubuntu 25.10 or Fedora 42. The Docker image runs on any 64-bit PC or NAS with an Intel or AMD processor.
+You need Android 9 or later, or 64-bit Windows 10 or 11. The Linux files are built for Debian 13 and don’t start on most other distributions, such as Ubuntu. With Docker, the server runs on any 64-bit PC or NAS with an Intel or AMD processor.
 
 Newer Fire TV sticks that run Vega OS cannot install Android apps. Apps for iPhone, iPad and Apple TV and a server for the Mac are planned.
 
