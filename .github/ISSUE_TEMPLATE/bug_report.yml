@@ -1,0 +1,52 @@
+name: Report a bug
+description: Something in Tenjin doesn’t work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Deutsch](https://github.com/Q-Tec90/Tenjin/issues/new?template=fehler_melden.yml)
+
+        Everything you write here is public. Please remove addresses, names and anything else you want to keep private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - App on a phone or tablet
+        - App on a TV
+        - App on Windows
+        - App on Linux
+        - Server
+        - Relay
+        - Installation or update
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: App version and device
+      description: "In the app: Settings › About › Copy version info. The text contains the names of your device and server."
+      placeholder: |
+        Tenjin 0.3.0 (2026-12-23)
+        Shield · Android 11 · arm64
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Server version and system
+      placeholder: 0.3.0, Windows 11
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or screenshots
+      description: Only if you have something that helps. Check it for private data first.
