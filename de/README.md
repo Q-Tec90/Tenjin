@@ -6,7 +6,7 @@
 
 <p align="center">
   Dein eigener Media Server für Filme, Serien und Anime,<br>
-  mit Apps für Fernseher, Handy, Tablet und PC.
+  mit Apps für Fernseher, Handy, Tablet, PC und Mac.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ![Startseite von Tenjin auf dem Fernseher](../docs/images/de/tv-home.png)
 
-> **Die erste Beta ist in Vorbereitung.** Sobald sie da ist, findest du hier die Downloads.
+> **Beta, vorerst nur die Apps:** Die erste Beta enthält die Apps. Die Serverpakete sind noch in Prüfung und folgen. Die Apps brauchen einen Tenjin-Server, allein kannst du sie also noch nicht nutzen.
 
 ## Warum Tenjin?
 
@@ -63,35 +63,26 @@ Alle Versionen stehen auf der Seite [Versionen](Versionen.md), die neueste zuers
 | Android-Handy oder -Tablet, NVIDIA Shield TV Pro | `tenjin-client-…-android-arm64-v8a.apk` |
 | Google TV, Android TV, Chromecast, NVIDIA Shield TV (Röhre), Fire TV | `tenjin-client-…-android-armeabi-v7a.apk` |
 | Windows-PC | `tenjin-client-…-windows-x64.msi` |
+| Mac mit Apple-Chip | `Tenjin-…-macos-arm64.dmg` |
 | PC mit Debian 13 | `tenjin-client-…-linux-x64.tar.gz` |
-| **Server** unter Windows | `tenjin-server-…-windows-x64.msi` |
-| **Server** auf NAS oder Linux mit Docker | `tenjin-server-image-docker.tar`<br>`docker-compose.server.yml` |
-| **Server** unter Debian 13 ohne Docker | `tenjin-server-…-linux-x64.tar.gz` |
-| **Relay** (optional, für Zugriff von unterwegs) | `tenjin-relay-…` |
 
-Du brauchst Android 9 oder neuer oder Windows 10 oder 11 mit 64 Bit. Die Linux-Dateien sind für Debian 13 gebaut und starten auf den meisten anderen Systemen nicht, zum Beispiel unter Ubuntu. Mit Docker läuft der Server auf jedem 64-Bit-PC oder NAS mit Intel- oder AMD-Prozessor.
+Du brauchst Android 9 oder neuer, Windows 10 oder 11 mit 64 Bit, macOS 14.4 oder neuer oder Debian 13 auf einem PC mit Intel- oder AMD-Prozessor. Auf den meisten anderen Linux-Systemen startet die App nicht, zum Beispiel unter Ubuntu. Auf neueren Fire-TV-Sticks mit Vega OS lassen sich keine Android-Apps installieren.
 
-Auf neueren Fire-TV-Sticks mit Vega OS lassen sich keine Android-Apps installieren. Apps für iPhone, iPad und Apple TV und ein Server für den Mac sind geplant.
+Der Server für Windows, Docker und Debian 13 ist noch in Prüfung und folgt. Apps für iPhone, iPad und Apple TV und ein Server für den Mac sind geplant.
 
 ## Installation
 
-1. **Server starten.** Unter Windows das Installationsprogramm ausführen. Es richtet einen Dienst ein, der mit dem PC startet. Mit Docker trägst du deine Medienordner in `docker-compose.server.yml` ein und führst aus:
+- **Windows:** Führe das Installationsprogramm aus und folge den Schritten.
+- **Android-Handy, -Tablet und -Fernseher, Fire TV, Mac, Debian:** Hier sind beim ersten Mal ein paar Schritte mehr nötig. Die [Anleitung](Apps-installieren.md) führt dich hindurch.
+- **Server:** Wie du ihn einrichtest, steht hier, sobald die Serverpakete da sind.
 
-   ```sh
-   docker load -i tenjin-server-image-docker.tar
-   docker compose -f docker-compose.server.yml up -d
-   ```
-
-2. **Einrichtungscode holen.** Beim ersten Start schreibt der Server den Code in sein Protokoll, hinter die Worte „setup code“. Unter Windows öffnest du dafür `C:\ProgramData\Tenjin\Server\logs\server.log`, das geht nur mit Administratorrechten. Mit Docker hilft `docker compose -f docker-compose.server.yml logs tenjin-server`.
-3. **App verbinden.** Wähle deinen Server aus der Liste oder gib `https://<Adresse des Servers>:7800` ein. Bestätige sein Zertifikat, gib den Einrichtungscode ein und lege dein Admin-Konto an.
-4. **Medien hinzufügen.** Trage unter *Verwaltung › Metadaten › Provider & Schlüssel* einen kostenlosen [TMDB-Schlüssel](https://www.themoviedb.org/settings/api) ein und lege unter *Verwaltung › Medien › Bibliotheken* eine Bibliothek an.
-
-**Aktualisieren:** Installiere die neue Version einfach über die alte. Bibliothek, Einstellungen und Wiedergabestand bleiben erhalten. Mit Docker wiederholst du die zwei Befehle aus Schritt 1.
+**Aktualisieren:** Installiere die neue Version über die alte. Deine Einstellungen bleiben erhalten.
 
 ## Gut zu wissen
 
-- **„Der Computer wurde durch Windows geschützt“** erscheint, weil die Installationsprogramme noch nicht signiert sind. Wähle *Weitere Informationen › Trotzdem ausführen*.
+- **„Der Computer wurde durch Windows geschützt“** erscheint, weil das Installationsprogramm noch nicht signiert ist. Wähle *Weitere Informationen › Trotzdem ausführen*.
 - **Android fragt nach**, bevor Browser oder Dateimanager eine App installieren dürfen. Das ist bei Apps von außerhalb des Play Store normal.
+- **Dein Mac blockiert Tenjin beim ersten Mal**, weil die App nicht von Apple beglaubigt ist. Wie du sie öffnest, steht in der [Anleitung](Apps-installieren.md#mac).
 - **„App wurde nicht installiert“** heißt meistens, dass dein Gerät die andere APK aus der Tabelle braucht.
 - **„Source code“** hängt GitHub an jede Version an und enthält nur diese Seite. Tenjin selbst ist nicht quelloffen.
 
@@ -103,6 +94,6 @@ Fehler meldest du über das [Formular](https://github.com/Q-Tec90/Tenjin/issues/
 
 © 2026 Q-Tec90. Alle Rechte vorbehalten. Du darfst Tenjin kostenlos privat nutzen. Genaueres steht in den [Nutzungsbedingungen](Nutzungsbedingungen.md).
 
-Für quelloffene Bestandteile wie Qt, mpv und FFmpeg gelten deren eigene Lizenzen. Die App nennt sie unter *Einstellungen › Über*, der Server im Ordner `LICENSES`. Tenjin nutzt die TMDB-API, wird von TMDB aber weder unterstützt noch zertifiziert.
+Für quelloffene Bestandteile wie Qt, mpv und FFmpeg gelten deren eigene Lizenzen. Die App nennt sie unter *Einstellungen › Über*, beim Server werden sie im Ordner `LICENSES` liegen. Tenjin nutzt die TMDB-API, wird von TMDB aber weder unterstützt noch zertifiziert.
 
-**Anpassungen an Qt:** Wegen eines Fehlers in Qt habe ich dort selbst etwas geändert. Was der Fehler war und was jetzt anders ist, liest du unter [Anpassungen an Qt](Qt-Anpassungen.md).
+**Anpassungen an Qt und mpv:** Wegen einiger Fehler habe ich in beiden selbst etwas geändert. Was die Fehler waren und was jetzt anders ist, liest du unter [Anpassungen an Qt](Qt-Anpassungen.md) und [Anpassungen an mpv](mpv-Anpassungen.md).

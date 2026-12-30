@@ -6,7 +6,7 @@
 
 <p align="center">
   Your own media server for films, series and anime,<br>
-  with apps for TV, phone, tablet and PC.
+  with apps for TV, phone, tablet, PC and Mac.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ![Tenjin home screen on a TV](docs/images/en/tv-home.png)
 
-> **The first beta is in preparation.** As soon as it is out, you will find the downloads here.
+> **Beta, apps only for now:** The first beta contains the apps. The server packages are still being tested and will follow. The apps need a Tenjin server, so you can’t use them on their own yet.
 
 ## Why Tenjin?
 
@@ -63,35 +63,26 @@ Every version is on the [Releases page](https://github.com/Q-Tec90/Tenjin/releas
 | Android phone or tablet, NVIDIA Shield TV Pro | `tenjin-client-…-android-arm64-v8a.apk` |
 | Google TV, Android TV, Chromecast, NVIDIA Shield TV (tube), Fire TV | `tenjin-client-…-android-armeabi-v7a.apk` |
 | Windows PC | `tenjin-client-…-windows-x64.msi` |
+| Mac with Apple silicon | `Tenjin-…-macos-arm64.dmg` |
 | PC with Debian 13 | `tenjin-client-…-linux-x64.tar.gz` |
-| **Server** on Windows | `tenjin-server-…-windows-x64.msi` |
-| **Server** on a NAS or Linux with Docker | `tenjin-server-image-docker.tar`<br>`docker-compose.server.yml` |
-| **Server** on Debian 13 without Docker | `tenjin-server-…-linux-x64.tar.gz` |
-| **Relay** (optional, for access from outside) | `tenjin-relay-…` |
 
-You need Android 9 or later, or 64-bit Windows 10 or 11. The Linux files are built for Debian 13 and don’t start on most other distributions, such as Ubuntu. With Docker, the server runs on any 64-bit PC or NAS with an Intel or AMD processor.
+You need Android 9 or later, 64-bit Windows 10 or 11, macOS 14.4 or later, or Debian 13 on a PC with an Intel or AMD processor. The Linux app doesn’t start on most other distributions, such as Ubuntu. Newer Fire TV sticks that run Vega OS cannot install Android apps.
 
-Newer Fire TV sticks that run Vega OS cannot install Android apps. Apps for iPhone, iPad and Apple TV and a server for the Mac are planned.
+The server for Windows, Docker and Debian 13 is still being tested and will follow. Apps for iPhone, iPad and Apple TV and a server for the Mac are planned.
 
 ## Installation
 
-1. **Start the server.** On Windows, run the installer. It sets up a service that starts with the PC. With Docker, enter your media folders in `docker-compose.server.yml` and run:
+- **Windows:** Run the installer and follow its steps.
+- **Android phone, tablet and TV, Fire TV, Mac, Debian:** These need a few extra steps the first time. The [installation guide](Install-apps.md) walks you through them.
+- **Server:** The guide for setting it up will be here as soon as the server packages are out.
 
-   ```sh
-   docker load -i tenjin-server-image-docker.tar
-   docker compose -f docker-compose.server.yml up -d
-   ```
-
-2. **Get the setup code.** On its first start the server writes the code to its log, after the words “setup code”. On Windows, open `C:\ProgramData\Tenjin\Server\logs\server.log`; this needs administrator rights. With Docker, run `docker compose -f docker-compose.server.yml logs tenjin-server`.
-3. **Connect the app.** Pick your server from the list or enter `https://<server address>:7800`. Confirm its certificate, enter the setup code and create your admin account.
-4. **Add your media.** Enter a free [TMDB API key](https://www.themoviedb.org/settings/api) under *Administration › Metadata › Providers & keys*, then create a library under *Administration › Media › Libraries*.
-
-**Updating:** install the new version over the old one. Your library, settings and watch progress stay. With Docker, repeat the two commands from step 1.
+**Updating:** Install the new version over the old one. Your settings stay.
 
 ## Good to know
 
-- **“Windows protected your PC”** appears because the installers are not signed yet. Choose *More info › Run anyway*.
+- **“Windows protected your PC”** appears because the installer is not signed yet. Choose *More info › Run anyway*.
 - **Android asks for permission** before your browser or file manager may install an app. That is normal for apps from outside the Play Store.
+- **Your Mac blocks Tenjin the first time** because the app is not notarized by Apple. The [installation guide](Install-apps.md#mac) shows how to open it.
 - **“App not installed”** usually means that your device needs the other APK from the table.
 - **“Source code”** is added to every release by GitHub and contains only this page. Tenjin itself is closed source.
 
@@ -103,6 +94,6 @@ Please use the [bug form](https://github.com/Q-Tec90/Tenjin/issues/new?template=
 
 © 2026 Q-Tec90. All rights reserved. You may use Tenjin free of charge for private use. The details are in the [terms of use](LICENSE.md).
 
-Open source components such as Qt, mpv and FFmpeg keep their own licenses. The app lists them under *Settings › About*, the server in its `LICENSES` folder. Tenjin uses the TMDB API but is not endorsed or certified by TMDB.
+Open source components such as Qt, mpv and FFmpeg keep their own licenses. The app lists them under *Settings › About*, the server will have them in its `LICENSES` folder. Tenjin uses the TMDB API but is not endorsed or certified by TMDB.
 
-**Changes to Qt:** Because of a bug in Qt, I changed something there myself. You can read what the bug was and what is different now under [Changes to Qt](Qt-changes.md).
+**Changes to Qt and mpv:** Because of bugs, I changed something in both myself. You can read what the bugs were and what is different now under [Changes to Qt](Qt-changes.md) and [Changes to mpv](mpv-changes.md).

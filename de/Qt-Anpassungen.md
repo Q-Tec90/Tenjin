@@ -4,7 +4,7 @@
 
 Die Oberfläche von Tenjin ist mit [Qt](https://www.qt.io) gebaut, einem Baukasten für Programme. Ab und zu steckt ein Fehler in Qt selbst. Lässt er sich in Tenjin nicht umgehen, ändere ich Qt an dieser Stelle. Hier steht, was der Fehler war und was ich geändert habe.
 
-Zurzeit ist das genau eine Stelle, und sie betrifft nur die Android-App. Unter Windows und Linux nutzt Tenjin Qt unverändert.
+Zurzeit ist das genau eine Stelle, und sie betrifft nur die Android-App. Unter Windows, Linux und auf dem Mac nutzt Tenjin Qt unverändert.
 
 ## Android: Ton, aber kein Bild
 
@@ -77,4 +77,4 @@ Betroffen sind die Dateien `QtSurface.java` und `QtWindow.java` aus Qt 6.12.1:
 
 ## Lizenz
 
-Qt steht unter der [LGPL 3](https://www.gnu.org/licenses/lgpl-3.0.html). Das gilt auch für diese Änderung, du darfst sie also selbst verwenden. Den vollständigen Quellcode von Qt mit der Änderung gibt es ab der ersten Beta neben den Downloads.
+Qt steht unter der [LGPL 3](https://www.gnu.org/licenses/lgpl-3.0.html). Das gilt auch für diese Änderung, du darfst sie also selbst verwenden. Den vollständigen Quellcode von Qt mit der Änderung gibt es neben den [Downloads](https://github.com/Q-Tec90/Tenjin/releases).
