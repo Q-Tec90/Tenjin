@@ -8,6 +8,8 @@ Hier steht zu jeder Beta, was neu ist und welche Datei du für dein Gerät brauc
 
 *30. Dezember 2026*
 
+> **Update vom 1. Januar 2027:** Die Apps für Android und Windows sind ausgetauscht. Solange ein Film läuft, bleibt der Bildschirm jetzt an. Die Versionsnummer ist weiterhin 0.3.0. Lade die App deshalb bitte noch einmal herunter und installiere sie über die alte.
+
 Das ist die erste öffentliche Beta von Tenjin. **Sie enthält nur die Apps.** Die Serverpakete sind noch in Prüfung und folgen mit einer späteren Version. Die Apps brauchen einen Tenjin-Server, allein kannst du sie also noch nicht nutzen.
 
 ### Welche Datei brauche ich?
